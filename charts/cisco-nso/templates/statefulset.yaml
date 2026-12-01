@@ -286,7 +286,7 @@ spec:
               command:
                 - /opt/ncs/current/bin/ncs_cmd
                 - -c
-                - "get_phase"
+                - "mrtrans; get_phase"
           {{- end }}
           {{- if .Values.lifecycleHooks }}
           lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.lifecycleHooks "context" $) | nindent 12 }}
@@ -369,13 +369,13 @@ spec:
               while true; do
                 (
                   timeout 15s /opt/ncs/current/bin/ncs_cmd -o -U \
-                    -c 'get_phase' \
+                    -c 'mrtrans; get_phase' \
                     | cut -d' ' -f2 \
                   || echo "unknown" \
                 ) > /opt/status/phase
                 (
                   timeout 15s /opt/ncs/current/bin/ncs_cmd -o -U \
-                    -c 'get_running_status' \
+                    -c 'mrtrans; get_running_status' \
                   || echo "unknown" \
                 ) > /opt/status/status
                 (
